@@ -1,0 +1,36 @@
+{
+  "$GMProject":"v1",
+  "%Name":"DualSenseDemo",
+  "AudioGroups":[
+    {"$GMAudioGroup":"v1","%Name":"audiogroup_default","exportDir":"","name":"audiogroup_default","resourceType":"GMAudioGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+  "configs":{
+    "children":[],
+    "name":"Default",
+  },
+  "defaultScriptType":1,
+  "Folders":[],
+  "ForcedPrefabProjectReferences":[],
+  "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"demo_thud.wav","CopyToMask":-1,"filePath":"","name":"demo_thud.wav","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"dualsense.dll","CopyToMask":-1,"filePath":"","name":"dualsense.dll","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+  ],
+  "isEcma":false,
+  "LibraryEmitters":[],
+  "MetaData":{},
+  "name":"DualSenseDemo",
+  "resources":[
+    {"id":{"name":"o_dualsense_demo","path":"objects/o_dualsense_demo/o_dualsense_demo.yy",},},
+    {"id":{"name":"room1","path":"rooms/room1/room1.yy",},},
+    {"id":{"name":"dualsense","path":"scripts/dualsense/dualsense.yy",},},
+  ],
+  "resourceType":"GMProject",
+  "resourceVersion":"2.0",
+  "RoomOrderNodes":[
+    {"roomId":{"name":"room1","path":"rooms/room1/room1.yy",},},
+  ],
+  "templateType":null,
+  "TextureGroups":[
+    {"$GMTextureGroup":"","%Name":"Default","autocrop":true,"border":2,"compressFormat":"bz2","customOptions":"","directory":"","groupParent":null,"isScaled":true,"loadType":"default","mipsToGenerate":0,"name":"Default","resourceType":"GMTextureGroup","resourceVersion":"2.0","targets":-1,},
+  ],
+}

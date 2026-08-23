@@ -1,0 +1,8 @@
+*.obj
+*.exp
+*.lib
+*.pdb
+# GameMaker demo project build output
+example/DualSenseDemo/.gmcache/
+example/DualSenseDemo/output/
+example/DualSenseDemo/gm-options.json

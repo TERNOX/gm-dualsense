@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"dualsense",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"dualsense",
+  "parent":{
+    "name":"DualSenseDemo",
+    "path":"DualSenseDemo.yyp",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
