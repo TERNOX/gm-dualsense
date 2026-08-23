@@ -121,6 +121,7 @@ DS_EXPORT double ds_open() {
 			g_dev = h; g_bt = isBt; g_seq = 0;
 			memset(g_trig, 0, sizeof(g_trig)); g_motor_l = g_motor_r = 0;
 			ds_reader_start();
+			if (g_bt) g_classic = true;   // no audio endpoint over Bluetooth: never leave a stale audio mode behind
 			ds_send();   // establish the current vibration mode (classic / audio) right away
 			break;
 		}

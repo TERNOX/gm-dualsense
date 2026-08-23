@@ -88,7 +88,7 @@ function dualsense_haptics_available() { return global.__ds.ok && global.__ds.ha
 /// Same semantics as the PS5 ps5_gamepad_set_trigger_effect_* functions. Returns true when the report was sent.
 function dualsense_trigger(_side, _mode, _a = 0, _b = 0, _c = 0) {
 	var s = global.__ds; if (!s.ok) return false;
-	if (external_call(s.f.trigger, _side, _mode, _a, _b, _c) < 0.5) { s.ok = false; return false; }
+	if (external_call(s.f.trigger, _side, _mode, _a, _b, _c) < 0.5) { s.ok = false; s.haptic = false; external_call(s.f.h_close); return false; }
 	return true;
 }
 
@@ -96,7 +96,7 @@ function dualsense_trigger(_side, _mode, _a = 0, _b = 0, _c = 0) {
 /// as tones on the actuators (see dualsense_rumble_tone); on Bluetooth on the classic motors.
 function dualsense_rumble(_left, _right) {
 	var s = global.__ds; if (!s.ok) return false;
-	if (external_call(s.f.rumble, clamp(_left, 0, 1), clamp(_right, 0, 1)) < 0.5) { s.ok = false; return false; }
+	if (external_call(s.f.rumble, clamp(_left, 0, 1), clamp(_right, 0, 1)) < 0.5) { s.ok = false; s.haptic = false; external_call(s.f.h_close); return false; }
 	return true;
 }
 
