@@ -142,8 +142,10 @@ DS_EXPORT double ds_haptic_open() {
 	}
 	HRESULT hr = dev->Activate(__uuidof(IAudioClient), CLSCTX_ALL, NULL, (void**)&g_hclient); dev->Release();
 	if (FAILED(hr)) { g_hclient = NULL; ds_haptic_close(); return 0; }   // restores the endpoint volume too
-	// Exclusive mode straight to the USB device: the Windows shared-mode engine drops the rear pair of this
-	// 4-channel endpoint (measured: rear-only audio produced nothing), so we hand the device its own 4-ch PCM.
+	// Shared mode when the endpoint's mix format already has the 4 channels (the normal Windows setup: the rear
+	// pair reaches the actuators fine - verified on the dev pad once the classic-rumble bits were dropped; an
+	// earlier "shared drops the rear pair" finding was measured with those bits set). Exclusive 4-ch 16-bit PCM
+	// is the fallback for endpoints whose shared format is stereo (e.g. "headphones" speaker configuration).
 	g_hevent = CreateEventW(NULL, FALSE, FALSE, NULL);
 	REFERENCE_TIME dur = 200000; // 20 ms
 	bool excl = false;
